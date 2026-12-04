@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load gallery_tags %}
+
+{% block title %}{{ exhibit.title }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'gallery:index' %}">Главная</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'gallery:exhibit_list' %}">Экспонаты</a></li>
+        <li class="breadcrumb-item active">{{ exhibit.title }}</li>
+    </ol>
+</nav>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h3 class="mb-0">{{ exhibit.title }}</h3>
+    </div>
+    <div class="card-body">
+        <p><strong>Автор:</strong> {{ exhibit.author }}</p>
+        <p><strong>Год создания:</strong> {{ exhibit.creation_year|default:"Не указан" }} ({{ exhibit.creation_year|century }})</p>
+        <p><strong>Техника исполнения:</strong> {{ exhibit.technique }}</p>
+        <p><strong>Расположение:</strong> Зал №{{ exhibit.hall.number }} «{{ exhibit.hall.name }}» ({{ exhibit.hall.theme }})</p>
+        <hr>
+        <p>{{ exhibit.description|default:"Описание отсутствует." }}</p>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'gallery:exhibit_list' %}" class="btn btn-secondary">← Назад к списку</a>
+    </div>
+</div>
+{% endblock %}

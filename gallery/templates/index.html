@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load gallery_tags %}
+
+{% block title %}Главная — Музей{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <h1 class="display-5 fw-bold">Добро пожаловать в галерею!</h1>
+    <p class="col-md-8 fs-5 text-muted">
+        В нашей коллекции представлено экспонатов: <strong>{% total_exhibits %}</strong>.
+        Изучайте каталог, следите за выставками и записывайтесь на групповые экскурсии онлайн.
+    </p>
+    <a href="{% url 'gallery:exhibit_list' %}" class="btn btn-primary btn-lg">Перейти в каталог</a>
+    <a href="{% url 'gallery:tour_create' %}" class="btn btn-outline-secondary btn-lg">Записаться на экскурсию</a>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card text-white bg-primary h-100">
+            <div class="card-body text-center">
+                <h5>Всего экспонатов в фонде</h5>
+                <h2>{% total_exhibits %}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        {% show_upcoming_exhibitions 3 %}
+    </div>
+</div>
+{% endblock %}

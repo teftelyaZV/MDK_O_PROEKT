@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Выставки{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Выставки музея</h2>
+    <a href="{% url 'gallery:tour_create' %}" class="btn btn-success">+ Записаться на экскурсию</a>
+</div>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <input type="date" name="date" value="{{ request.GET.date }}" class="form-control">
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Фильтр по дате</button>
+    </div>
+    {% if request.GET.date %}
+        <div class="col-md-2">
+            <a href="{% url 'gallery:exhibition_list' %}" class="btn btn-outline-secondary w-100">Сбросить</a>
+        </div>
+    {% endif %}
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover bg-white shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Название выставки</th>
+                <th>Дата начала</th>
+                <th>Дата окончания</th>
+                <th>Экспонаты</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ex in exhibitions %}
+                <tr>
+                    <td><strong>{{ ex.title }}</strong></td>
+                    <td>{{ ex.start_date }}</td>
+                    <td>{{ ex.end_date }}</td>
+                    <td>
+                        {% for item in ex.exhibits.all %}
+                            <span class="badge bg-secondary">{{ item.title }}</span>
+                        {% empty %}
+                            <span class="text-muted">Не привязаны</span>
+                        {% endfor %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted">На выбранную дату выставок нет.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
